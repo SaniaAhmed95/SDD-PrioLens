@@ -2,6 +2,8 @@
 
 Work in order. Each row is a small phase with an observable finish condition. Prove the [mission](mission.md) on one Jira Cloud issue before expanding to a backlog. Follow the [technical foundation](tech-stack.md).
 
+Phase 02 is complete. See the [RICE engine plan](2026-12-23-rice-scoring-engine/plan.md) and [validation](2026-12-23-rice-scoring-engine/validation.md).
+
 ## 1. Score one Jira idea end to end
 
 | Phase | Work | Done when |
