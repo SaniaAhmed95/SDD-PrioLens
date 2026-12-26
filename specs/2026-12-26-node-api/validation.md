@@ -7,11 +7,11 @@ npm --prefix api ci
 npm --prefix api test
 ```
 
-The test script builds the API first. Tests start an HTTP server on an automatically assigned loopback port and close it after the suite.
+The test script builds the API first. The route tests use a temporary loopback server. A separate test launches the compiled entry point with PORT set, checks its reported address, requests /health over loopback and stops the process.
 
 ## Recorded results on 2026-12-26
 
-Node.js 24.22.1 and TypeScript 6.0.3. Build passed. All five tests passed with zero failures or skips.
+Node.js 24.22.1 and TypeScript 6.0.3. Build passed. All six tests passed with zero failures or skips.
 
 | Check | Result |
 | --- | --- |
@@ -20,5 +20,6 @@ Node.js 24.22.1 and TypeScript 6.0.3. Build passed. All five tests passed with z
 | POST /health returns 405 and advertises GET | Passed |
 | Default and configured ports including both bounds | Passed |
 | Invalid port settings rejected | Passed |
+| Compiled API serves GET /health on the configured port | Passed |
 
 Validation covers the independent API branch. The Phase 02 suite lives on its own branch. No manual smoke test was performed.
