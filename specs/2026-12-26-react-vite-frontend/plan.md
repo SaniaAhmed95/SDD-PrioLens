@@ -12,3 +12,8 @@
 ## 3. Verify the prototype
 - [x] Run the production build and automated tests.
 - [x] Verify desktop and mobile layouts and API failure and recovery. See [validation](validation.md).
+
+## 4. Verify integration with Phases 01 through 03
+- [x] Use the shared RICE calculation in the integrated editor and ranking view.
+- [x] Recompute derived scores on load and check invalid browser data.
+- [x] Check the integrated desktop dashboard and mobile score preview.

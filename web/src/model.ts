@@ -1,4 +1,4 @@
-﻿import { Decimal } from "decimal.js";
+﻿import { calculateRice } from "../../src/rice.ts";
 export const labels = ["Reach", "Impact", "Confidence", "Effort"];
 export type Idea = {
   key: string;
@@ -6,29 +6,45 @@ export type Idea = {
   area: string;
   inputs: string[];
 };
+export function preview(inputs: string[]) {
+  const [reach, impact, confidence, effort] = inputs.map((input) =>
+    input.trim() === "" ? undefined : Number(input),
+  );
+  return calculateRice({ reach, impact, confidence, effort });
+}
 export function score(inputs: string[]) {
-  if (inputs.length !== 4 || inputs.some((s) => !s.trim())) return null;
-  const [r, i, c, e] = inputs.map(Number);
-  if (
-    ![r, i, c, e].every(Number.isFinite) ||
-    !Number.isInteger(r) ||
-    r < 0 ||
-    !Number.isInteger(i) ||
-    i < 1 ||
-    i > 5 ||
-    c < 0 ||
-    c > 100 ||
-    e <= 0
-  )
-    return null;
-  const result = new Decimal(r)
-    .times(i)
-    .times(c)
-    .div(100)
-    .div(e)
-    .toDecimalPlaces(2, Decimal.ROUND_HALF_UP)
-    .toNumber();
-  return Number.isFinite(result) ? result : null;
+  if (inputs.length !== 4) return null;
+  const result = preview(inputs);
+  return result.status === "scored" ? result.ideaValue : null;
+}
+
+// Persist only source fields. Recompute ranks and values on every load.
+export function ideaFields({ key, title, area, inputs }: Idea): Idea {
+  return { key, title, area, inputs };
+}
+export function restoreIdeas(raw: string | null): Idea[] {
+  if (!raw) return sample;
+  try {
+    const rows: unknown = JSON.parse(raw);
+    if (
+      !Array.isArray(rows) ||
+      !rows.length ||
+      !rows.every(
+        (row) =>
+          typeof row?.key === "string" &&
+          typeof row.title === "string" &&
+          typeof row.area === "string" &&
+          Array.isArray(row.inputs) &&
+          row.inputs.length === 4 &&
+          row.inputs.every((v: unknown) => typeof v === "string"),
+      ) ||
+      new Set(rows.map((row) => row.key)).size !== rows.length
+    )
+      return sample;
+    return rows.map(ideaFields);
+  } catch {
+    return sample;
+  }
 }
 export function ranked(ideas: Idea[]) {
   return ideas

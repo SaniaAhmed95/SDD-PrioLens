@@ -10,3 +10,9 @@ Merge when the frontend builds, the automated checks pass, and the sample worksp
 - After starting the separate Phase 03 server, the 390 × 844 settings view showed API Online without a page reload. Browser checks used the IDE viewport.
 
 For a repeat check, load the dashboard without the API, start the standalone API and wait up to 15 seconds for the next check. Verify that the browser reports Online and sample edits remain available.
+
+## Integrated workspace verification
+
+- TypeScript checking and the Vite production build passed. After a memory limit interrupted the first run, all 28 tests passed together with Node 24 in one process using `node --test --test-isolation=none tests/rice.test.cjs api/tests/api.test.cjs web/tests/model.test.mjs` against compiled engine and API outputs.
+- Eight frontend tests include stale rank removal, rescoring, malformed storage recovery, raw and rounded scores and field validation.
+- The 1366 × 880 dashboard showed API Online and IDEA-101 first. Its 390 × 844 editor showed RICE 266.666667 and IDEA Value 266.67.

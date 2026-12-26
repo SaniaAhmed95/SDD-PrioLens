@@ -20,7 +20,9 @@ import "@fontsource-variable/inter";
 import "./style.css";
 import {
   sample,
-  score,
+  preview,
+  ideaFields,
+  restoreIdeas,
   ranked,
   checkHealth,
   labels,
@@ -77,7 +79,8 @@ function Editor({
   useEffect(() => {
     ref.current?.showModal();
   }, []);
-  const value = score(draft.inputs);
+  const result = preview(draft.inputs);
+  const value = result.status === "scored" ? result.ideaValue : null;
   const empty = draft.inputs.every((s) => !s);
   return (
     <dialog ref={ref} onCancel={close} aria-label="Idea details">
@@ -145,12 +148,24 @@ function Editor({
           ))}
         </div>
         <div className="result" aria-live="polite">
+          {result.status === "scored" && (
+            <div>
+              RICE score{" "}
+              <b>
+                {result.rawRice.toLocaleString("en-US", {
+                  maximumFractionDigits: 6,
+                })}
+              </b>
+            </div>
+          )}{" "}
           IDEA Value <b>{value?.toFixed(2) ?? "Unscored"}</b>
         </div>
         <p>
-          {!empty && value === null
-            ? "Complete all four fields within range. Effort must be positive."
-            : "Reach × Impact × Confidence (%) ÷ Effort"}
+          {result.status === "invalid"
+            ? Object.values(result.errors).join(" ")
+            : !empty && value === null
+              ? "Complete all four fields or clear the score."
+              : "Reach × Impact × Confidence (%) ÷ Effort"}
         </p>
         <div className="line">
           <button
@@ -173,7 +188,7 @@ function Editor({
 function App() {
   const [ideas, setIdeas] = useState<Idea[]>(() => {
     try {
-      return JSON.parse(localStorage.getItem(storage) ?? "null") ?? sample;
+      return restoreIdeas(localStorage.getItem(storage));
     } catch {
       return sample;
     }
@@ -281,6 +296,7 @@ function App() {
                   )
                 ) {
                   update(sample);
+                  reset();
                   go(0);
                 }
               }}
@@ -401,7 +417,7 @@ function App() {
                 <button
                   className="row item"
                   key={t.key}
-                  onClick={() => open(t)}
+                  onClick={() => open(ideaFields(t))}
                 >
                   <span>{t.rank ?? "—"}</span>
                   <span className="idea">
