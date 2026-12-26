@@ -18,6 +18,10 @@ Work in order. Each row is a small phase with an observable finish condition. Pr
 | 10 | Define manual edit behavior. | Examples specify what happens on a Jira edit, a cleared field, a later rescore and concurrent edits. |
 | 11 | Receive a Jira edit automatically. | PrioLens shows the revised value and source, retains RICE inputs and records the change once. |
 
+## Phase 03 completion record
+
+The separate Node API is complete. See the [plan](2026-12-26-node-api/plan.md), [requirements](2026-12-26-node-api/requirements.md) and [validation](2026-12-26-node-api/validation.md).
+
 ## 2. Prepare the RICE release
 
 | Phase | Work | Done when |
@@ -40,7 +44,3 @@ Work in order. Each row is a small phase with an observable finish condition. Pr
 | 22 | Specify combined scoring. | Worked cases settle scales, weighting, ties and missing inputs. |
 | 23 | Enable combined scoring. | Users can explain each contribution and verify the final value in both tools. |
 | 24 | Verify method changes. | Switching methods preserves historical inputs and makes any recalculation explicit. |
-
-## Phase 03 completion record
-
-The separate Node API is complete. See the [plan](2026-12-26-node-api/plan.md), [requirements](2026-12-26-node-api/requirements.md) and [validation](2026-12-26-node-api/validation.md).
