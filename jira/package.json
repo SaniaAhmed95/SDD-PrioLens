@@ -5,6 +5,7 @@
   "scripts": {
     "build": "tsc",
     "start": "node --env-file-if-exists=.env dist/server.js",
+    "verify:live": "npm run build && node --env-file-if-exists=.env verify-live.cjs",
     "test": "npm run build && node --test tests/jira.test.cjs"
   },
   "devDependencies": {

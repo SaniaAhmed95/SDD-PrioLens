@@ -17,3 +17,9 @@ Automated checks gate the local implementation. Confirm the live read before dec
 ## Integration checks
 
 The frontend production build and all 36 tests passed. In the IDE browser, Settings > Read Jira issue reached the local reader through Vite and showed the missing configuration instructions with Retry. No live account was used.
+
+## Repeatable live verification
+
+Run `npm --prefix jira run verify:live` from the repository root after configuring Jira. This builds the adapter and starts a temporary loopback server. Two GET requests compare the panel and JSON with the original Jira responses, including the configured issue key, title, numeric schema and value. No running dev server is required. A changed issue between reads fails the check. Output excludes customer content and credentials.
+
+All 11 Jira tests passed, including simulated verification of blank, zero and decimal values, inconsistent reads and missing configuration. The live attempt stopped before network access because all five settings were absent. Live verification remains pending.

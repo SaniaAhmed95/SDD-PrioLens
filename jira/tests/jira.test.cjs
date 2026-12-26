@@ -117,3 +117,25 @@ test("unconfigured service shows a recoverable error", async (t) => {
   assert.equal((await fetch(base + "issue")).status, 503);
   assert.match(await (await fetch(base)).text(), /Retry/);
 });
+
+const { verify } = require("../verify-live.cjs");
+test("live check verifies both views with zero, blank and decimal fixtures", async () => {
+  for (const value of [null, 0, 266.67]) {
+    let calls = 0;
+    await verify(env, async (url, options) => {
+      assert.equal(options.method, "GET");
+      calls++;
+      return Response.json(fixture(value));
+    });
+    assert.equal(calls, 2);
+  }
+});
+test("live check detects changes without printing issue values", async () => {
+  let value = 0;
+  await assert.rejects(verify(env, async () => Response.json(fixture(value++))), /views differ/);
+});
+test("missing configuration prevents external requests", async () => {
+  let calls = 0;
+  await assert.rejects(verify({}, async () => calls++), /Missing configuration/);
+  assert.equal(calls, 0);
+});
