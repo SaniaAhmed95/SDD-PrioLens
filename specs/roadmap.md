@@ -9,7 +9,7 @@ Work in order. Each row is a small phase with an observable finish condition. Pr
 | 01 | Define RICE units and IDEA Value mapping. | Worked examples cover Reach period, Impact scale, Confidence as a fraction, Effort units, rounding, ranking direction, missing inputs and zero Effort. |
 | 02 | Implement RICE. | Tests verify Reach × Impact × Confidence ÷ Effort and the agreed mapping to IDEA Value. |
 | 03 | Start the separate Node API. | A health request succeeds locally. |
-| 04 | Start the React and Vite app. | The browser displays API health. |
+| 04 | [Build the React and Vite prototype](2026-12-26-react-vite-frontend/plan.md) (complete). | The sample dashboard supports scoring, ranking, filters, settings and live API health. |
 | 05 | Connect a Jira Cloud test issue. | The API reads its key, title and mapped field and verifies field compatibility. |
 | 06 | Add a single-issue scoring form. | Entering the worked example displays the expected score and IDEA Value. |
 | 07 | Identify the editor. | A signed-in test user can save scores and an unauthorized request is rejected. |
