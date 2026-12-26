@@ -19,3 +19,7 @@ Start or restart with `npm --prefix jira start`. Open http://127.0.0.1:3001/jira
 Use the [Jira Cloud issue API](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-issueidorkey-get) with [Basic authentication](https://developer.atlassian.com/cloud/jira/platform/basic-auth-for-rest-apis/) for this local prototype. Tokens requiring a scoped gateway URL are outside this configuration. Use a separate authorization design before multi-user deployment.
 
 Return only key, title, fieldId and ideaValue. Require the numeric schema even for null. Display null as Unscored and preserve zero. Reject missing fields, incompatible types, malformed responses and redirects. Keep the service on loopback.
+
+## Integrated UI
+
+On integration/phases-01-05, run the Jira service alongside the Phase 04 frontend. Use Settings > Read Jira issue. Vite proxies GET /api/jira/issue to the loopback Jira service. The header API indicator tracks the Phase 03 health endpoint independently.

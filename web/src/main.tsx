@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import "@fontsource-variable/inter";
 import "./style.css";
+import { JiraPanel } from "./JiraPanel";
 import {
   sample,
   preview,
@@ -273,37 +274,40 @@ function App() {
         </div>
         {notice && <p>{notice}</p>}
         {page === 2 ? (
-          <section className="settings">
-            <h2>Workspace settings</h2>
-            <h3>Prioritization method</h3>
-            <p>RICE · Highest IDEA Value first. Equal values share a rank.</p>
-            <h3>Local API</h3>
-            <p>
-              Checks /api/health every 15 seconds. Select the API status in the
-              header to retry.
-            </p>
-            <h3>Sample data</h3>
-            <p>
-              Edits stay in this browser. Resetting restores all 12 original
-              ideas. Jira is disconnected.
-            </p>
-            <button
-              className="primary"
-              onClick={() => {
-                if (
-                  confirm(
-                    "Replace all local ideas with the original sample data?",
-                  )
-                ) {
-                  update(sample);
-                  reset();
-                  go(0);
-                }
-              }}
-            >
-              Reset sample data
-            </button>
-          </section>
+          <>
+            <JiraPanel />
+            <section className="settings">
+              <h2>Workspace settings</h2>
+              <h3>Prioritization method</h3>
+              <p>RICE · Highest IDEA Value first. Equal values share a rank.</p>
+              <h3>Local API</h3>
+              <p>
+                Checks /api/health every 15 seconds. Select the API status in
+                the header to retry.
+              </p>
+              <h3>Sample data</h3>
+              <p>
+                Edits stay in this browser. Resetting restores all 12 original
+                ideas. Live Jira data stays separate.
+              </p>
+              <button
+                className="primary"
+                onClick={() => {
+                  if (
+                    confirm(
+                      "Replace all local ideas with the original sample data?",
+                    )
+                  ) {
+                    update(sample);
+                    reset();
+                    go(0);
+                  }
+                }}
+              >
+                Reset sample data
+              </button>
+            </section>
+          </>
         ) : (
           <>
             {page === 0 && (

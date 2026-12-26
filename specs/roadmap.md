@@ -2,7 +2,7 @@
 
 Work in order. Each row is a small phase with an observable finish condition. Prove the [mission](mission.md) on one Jira Cloud issue before expanding to a backlog. Follow the [technical foundation](tech-stack.md).
 
-To verify Phases 01 through 04, run `npm ci`, `npm --prefix api ci` and `npm --prefix web ci` from the repository root, then `npm run test:all`. Run `npm --prefix web run build` to check the frontend production build.
+To verify Phases 01 through 05, run `npm ci`, `npm --prefix api ci`, `npm --prefix web ci` and `npm --prefix jira ci` from the repository root, then `npm run test:all`. Run `npm --prefix web run build` to check the frontend production build.
 
 ## 1. Score one Jira idea end to end
 
@@ -12,7 +12,7 @@ To verify Phases 01 through 04, run `npm ci`, `npm --prefix api ci` and `npm --p
 | 02 | [Implement RICE](2026-12-23-rice-scoring-engine/plan.md) (complete). | Tests verify Reach × Impact × Confidence ÷ Effort and the agreed mapping to IDEA Value. |
 | 03 | [Start the separate Node API](2026-12-26-node-api/plan.md) (complete). | A health request succeeds locally. |
 | 04 | [Build the React and Vite prototype](2026-12-26-react-vite-frontend/plan.md) (complete). | The sample dashboard supports scoring, ranking, filters, settings and live API health. |
-| 05 | Connect a Jira Cloud test issue. | The API reads its key, title and mapped field and verifies field compatibility. |
+| 05 | [Connect a Jira Cloud test issue](2026-12-26-jira-cloud-issue/plan.md) (live check pending). | The API reads its key, title and mapped field and verifies field compatibility. |
 | 06 | Add a single-issue scoring form. | Entering the worked example displays the expected score and IDEA Value. |
 | 07 | Identify the editor. | A signed-in test user can save scores and an unauthorized request is rejected. |
 | 08 | Persist one score in PostgreSQL. | Reloading restores inputs, result, editor history and pending sync work. |

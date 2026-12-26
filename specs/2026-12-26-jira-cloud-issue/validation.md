@@ -13,3 +13,7 @@ Pending. No configured local test issue or credentials were available. Mocked re
 3. Refresh and confirm the same values through GET /jira/issue. Verify that no Jira edit was made. Record pass or failure without credentials or customer content.
 
 Automated checks gate the local implementation. Confirm the live read before declaring the roadmap's Jira connection verified.
+
+## Integration checks
+
+The frontend production build and all 36 tests passed. In the IDE browser, Settings > Read Jira issue reached the local reader through Vite and showed the missing configuration instructions with Retry. No live account was used.
