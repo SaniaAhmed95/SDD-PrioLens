@@ -2,11 +2,13 @@
 
 Work in order. Each row is a small phase with an observable finish condition. Prove the [mission](mission.md) on one Jira Cloud issue before expanding to a backlog. Follow the [technical foundation](tech-stack.md).
 
+Phase 02 is complete. See the [RICE engine plan](2026-12-23-rice-scoring-engine/plan.md) and [validation](2026-12-23-rice-scoring-engine/validation.md).
+
 ## 1. Score one Jira idea end to end
 
 | Phase | Work | Done when |
 | --- | --- | --- |
-| 01 | Define RICE units and IDEA Value mapping. | Worked examples cover Reach period, Impact scale, Confidence as a fraction, Effort units, rounding, ranking direction, missing inputs and zero Effort. |
+| 01 | [Define RICE units and IDEA Value mapping](2026-12-23-rice-scoring-rules/requirements.md) (complete). | Worked examples cover Reach period, Impact scale, Confidence as a fraction, Effort units, rounding, ranking direction, missing inputs and zero Effort. |
 | 02 | Implement RICE. | Tests verify Reach × Impact × Confidence ÷ Effort and the agreed mapping to IDEA Value. |
 | 03 | Start the separate Node API. | A health request succeeds locally. |
 | 04 | Start the React and Vite app. | The browser displays API health. |

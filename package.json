@@ -1,12 +1,15 @@
 {
-  "name": "${PROJECT_NAME}",
+  "name": "priolens",
   "version": "1.0.0",
   "description": "",
   "main": "dist/index.js",
   "scripts": {
-    "build": "tsc"
+    "build": "tsc",
+    "test": "npm run build && node --test tests/rice.test.cjs"
   },
-  "dependencies": {},
+  "dependencies": {
+    "decimal.js": "^10.6.0"
+  },
   "devDependencies": {
     "typescript": "^6.0.3"
   },
