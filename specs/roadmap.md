@@ -2,15 +2,15 @@
 
 Work in order. Each row is a small phase with an observable finish condition. Prove the [mission](mission.md) on one Jira Cloud issue before expanding to a backlog. Follow the [technical foundation](tech-stack.md).
 
-Phase 02 is complete. See the [RICE engine plan](2026-12-23-rice-scoring-engine/plan.md) and [validation](2026-12-23-rice-scoring-engine/validation.md).
+To verify Phases 01 through 03, run `npm ci` and `npm --prefix api ci` from the repository root, then `npm run test:all`. Both packages compile before their tests run.
 
 ## 1. Score one Jira idea end to end
 
 | Phase | Work | Done when |
 | --- | --- | --- |
 | 01 | [Define RICE units and IDEA Value mapping](2026-12-23-rice-scoring-rules/requirements.md) (complete). | Worked examples cover Reach period, Impact scale, Confidence as a fraction, Effort units, rounding, ranking direction, missing inputs and zero Effort. |
-| 02 | Implement RICE. | Tests verify Reach × Impact × Confidence ÷ Effort and the agreed mapping to IDEA Value. |
-| 03 | Start the separate Node API. | A health request succeeds locally. |
+| 02 | [Implement RICE](2026-12-23-rice-scoring-engine/plan.md) (complete). | Tests verify Reach × Impact × Confidence ÷ Effort and the agreed mapping to IDEA Value. |
+| 03 | [Start the separate Node API](2026-12-26-node-api/plan.md) (complete). | A health request succeeds locally. |
 | 04 | Start the React and Vite app. | The browser displays API health. |
 | 05 | Connect a Jira Cloud test issue. | The API reads its key, title and mapped field and verifies field compatibility. |
 | 06 | Add a single-issue scoring form. | Entering the worked example displays the expected score and IDEA Value. |
@@ -19,10 +19,6 @@ Phase 02 is complete. See the [RICE engine plan](2026-12-23-rice-scoring-engine/
 | 09 | Publish the value. | Jira shows the saved value and PrioLens shows confirmation. |
 | 10 | Define manual edit behavior. | Examples specify what happens on a Jira edit, a cleared field, a later rescore and concurrent edits. |
 | 11 | Receive a Jira edit automatically. | PrioLens shows the revised value and source, retains RICE inputs and records the change once. |
-
-## Phase 03 completion record
-
-The separate Node API is complete. See the [plan](2026-12-26-node-api/plan.md), [requirements](2026-12-26-node-api/requirements.md) and [validation](2026-12-26-node-api/validation.md).
 
 ## 2. Prepare the RICE release
 

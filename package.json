@@ -5,7 +5,8 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
-    "test": "npm run build && node --test tests/rice.test.cjs"
+    "test": "npm run build && node --test tests/rice.test.cjs",
+    "test:all": "npm test && npm --prefix api test"
   },
   "dependencies": {
     "decimal.js": "^10.6.0"
